@@ -6,6 +6,12 @@ Required:
     - partition_key
     - row_key
     - storage_table_id
+Optional:
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -13,6 +19,12 @@ EOT
     partition_key    = string
     row_key          = string
     storage_table_id = string
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
